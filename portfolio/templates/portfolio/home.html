@@ -1,31 +1,159 @@
+
 {% extends 'portfolio/base.html' %}
 {% load static %}
-{% block title %}Eshita Verma — Curious mind, creative soul{% endblock %}
+
+{% block title %}Eshita Verma — Software Engineering & Applied AI{% endblock %}
+
 {% block content %}
-<section class="hero wrap" id="top">
+<section class="hero hero-minimal wrap" id="top">
   <div class="hero-copy">
-    <p class="eyebrow"><span class="eyebrow-line"></span> HELLO, I'M ESHITA <span class="tiny-flower">✿</span></p>
-    <h1>curious mind,<br><em>creative soul.</em></h1>
-    <p class="hero-intro">I'm a Biochemical Engineering and Biotechnology student at <strong>IIT Delhi</strong>, exploring software engineering and applied AI — one project at a time.</p>
+    <p class="eyebrow">
+      <span class="eyebrow-line"></span>
+      HELLO, I'M ESHITA
+      <span class="tiny-flower">✿</span>
+    </p>
+
+    <h1>making sense of things,<br><em>one problem at a time.</em></h1>
+
+    <p class="hero-intro">
+      I'm a Biochemical Engineering and Biotechnology student at
+      <strong>IIT Delhi</strong>, interested in software engineering and
+      applied AI. I enjoy turning ideas into useful tools and learning
+      something new with every project.
+    </p>
+
     <div class="hero-actions">
-      <a class="button button-dark" href="{% url 'projects' %}">explore my work <span>↗</span></a>
-      <a class="button button-outline" href="{% static 'portfolio/files/eshita_verma_cv.pdf' %}" target="_blank" rel="noopener">my resume <span>↓</span></a>
+      <a class="button button-dark" href="{% url 'projects' %}">
+        explore my work <span>↗</span>
+      </a>
+      <a class="button button-outline"
+         href="{% static 'portfolio/files/eshitacv.pdf' %}"
+         target="_blank" rel="noopener">
+        my resume <span>↓</span>
+      </a>
     </div>
-    <div class="hero-meta"><span><i class="status-dot"></i> currently learning & building</span><span>based in india · open to opportunities</span></div>
-  </div>
-  <div class="hero-art" aria-label="Decorative pink editorial composition">
-    <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
-    <div class="art-card art-card-back"><span class="art-stamp">EST. IN CURIOSITY</span><span class="art-doodle">✳</span></div>
-    <div class="art-card art-card-front"><div class="art-topline"><span>THE PERSONAL EDIT</span><span>NO. 01</span></div><div class="art-flower">✿</div><div class="art-serif">a little<br><em>bit of</em><br>everything.</div><div class="art-caption">code · creativity · curiosity</div></div>
-    <span class="floating-note note-one">currently in my<br>building era ♡</span><span class="floating-note note-two">made with care ✧</span>
+
+    <div class="hero-meta">
+      <span><i class="status-dot"></i> currently learning & building</span>
+      <span>based in india · open to opportunities</span>
+    </div>
   </div>
 </section>
-<section class="ticker" aria-label="Areas of interest"><div class="ticker-track"><span>software engineering</span><b>✳</b><span>applied AI</span><b>✳</b><span>thoughtful design</span><b>✳</b><span>learning by building</span><b>✳</b><span>software engineering</span><b>✳</b><span>applied AI</span><b>✳</b><span>thoughtful design</span><b>✳</b></div></section>
+
 <section class="section wrap" id="work">
-  <div class="section-heading"><div><p class="eyebrow">A FEW THINGS I'VE BEEN BUILDING</p><h2>little ideas,<br><em>real projects.</em></h2></div><a class="text-link" href="{% url 'projects' %}">all projects <span>↗</span></a></div>
-  {% if featured_projects %}<div class="project-grid">{% for project in featured_projects %}<article class="project-card"><div class="project-card-top"><span class="project-index">0{{ forloop.counter }}</span><span class="project-eyebrow">{{ project.eyebrow|default:'SELECTED WORK' }}</span><span class="card-flower">✳</span></div><h3><a href="{% url 'project_detail' project.slug %}">{{ project.title }}</a></h3><p>{{ project.summary }}</p><div class="tag-list">{% for tech in project.technologies %}<span>{{ tech }}</span>{% endfor %}</div><a class="card-link" href="{% url 'project_detail' project.slug %}">take a closer look ↗</a></article>{% endfor %}</div>
-  {% else %}<div class="empty-state"><span class="empty-flower">✿</span><h3>the first few projects are on their way.</h3><p>Add your projects in the Django admin and they'll appear here. Your portfolio, your rules.</p><a class="text-link" href="{% url 'projects' %}">visit the projects page ↗</a></div>{% endif %}
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">A FEW THINGS I'VE BEEN BUILDING</p>
+      <h2>little ideas,<br><em>real projects.</em></h2>
+    </div>
+    <a class="text-link" href="{% url 'projects' %}">
+      all projects <span>↗</span>
+    </a>
+  </div>
+
+  {% if featured_projects %}
+    <div class="project-grid">
+      {% for project in featured_projects %}
+        <article class="project-card">
+          <div class="project-card-top">
+            <span class="project-index">0{{ forloop.counter }}</span>
+            <span class="project-eyebrow">
+              {{ project.eyebrow|default:'SELECTED WORK' }}
+            </span>
+            <span class="card-flower">✳</span>
+          </div>
+
+          <h3>
+            <a href="{% url 'project_detail' project.slug %}">
+              {{ project.title }}
+            </a>
+          </h3>
+
+          <p>{{ project.summary }}</p>
+
+          <div class="tag-list">
+            {% for tech in project.technologies %}
+              <span>{{ tech }}</span>
+            {% endfor %}
+          </div>
+
+          <a class="card-link"
+             href="{% url 'project_detail' project.slug %}">
+            take a closer look ↗
+          </a>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <span class="empty-flower">✿</span>
+      <h3>the first few projects are on their way.</h3>
+      <p>Add your projects in the Django admin and they'll appear here.
+        Your portfolio, your rules.</p>
+      <a class="text-link" href="{% url 'projects' %}">
+        visit the projects page ↗
+      </a>
+    </div>
+  {% endif %}
 </section>
-<section class="about-strip"><div class="wrap about-strip-inner"><div class="about-mark">EV<span>♡</span></div><div class="about-strip-copy"><p class="eyebrow">A LITTLE ABOUT ME</p><h2>equal parts logic<br>and <em>imagination.</em></h2><p>My background sits at the intersection of biotechnology and technology. I enjoy breaking down problems, building useful tools, and learning how things work under the hood.</p><a class="text-link" href="{% url 'about' %}">more about me <span>↗</span></a></div><div class="about-note"><span>currently into</span><strong>backend systems</strong><strong>LLM applications</strong><strong>good design</strong><i>and figuring it out ✿</i></div></div></section>
-<section class="section wrap experience-preview"><div class="section-heading"><div><p class="eyebrow">WHERE I'VE BEEN</p><h2>learning by <em>doing.</em></h2></div><a class="text-link" href="{% url 'about' %}">experience & education ↗</a></div>{% if experiences %}<div class="experience-list">{% for item in experiences %}<div class="experience-row"><span class="experience-period">{{ item.period }}</span><div><h3>{{ item.role }}</h3><p class="experience-org">{{ item.organization }}</p><p>{{ item.description|linebreaksbr }}</p></div></div>{% endfor %}</div>{% else %}<p class="muted-copy">My experience and education details will live here — neatly organised, easy to explore.</p>{% endif %}</section>
+
+<section class="about-strip">
+  <div class="wrap about-strip-inner">
+    <div class="about-mark">EV<span>♡</span></div>
+
+    <div class="about-strip-copy">
+      <p class="eyebrow">A LITTLE ABOUT ME</p>
+      <h2>equal parts logic<br>and <em>imagination.</em></h2>
+      <p>
+        My background sits at the intersection of biotechnology and
+        technology. I enjoy breaking down problems, building useful tools,
+        and learning how things work under the hood.
+      </p>
+      <a class="text-link" href="{% url 'about' %}">
+        more about me <span>↗</span>
+      </a>
+    </div>
+
+    <div class="about-note">
+      <span>currently into</span>
+      <strong>backend systems</strong>
+      <strong>LLM applications</strong>
+      <strong>good design</strong>
+      <i>and figuring it out ✿</i>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap experience-preview">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">WHERE I'VE BEEN</p>
+      <h2>learning by <em>doing.</em></h2>
+    </div>
+    <a class="text-link" href="{% url 'about' %}">
+      experience & education ↗
+    </a>
+  </div>
+
+  {% if experiences %}
+    <div class="experience-list">
+      {% for item in experiences %}
+        <div class="experience-row">
+          <span class="experience-period">{{ item.period }}</span>
+          <div>
+            <h3>{{ item.role }}</h3>
+            <p class="experience-org">{{ item.organization }}</p>
+            <p>{{ item.description|linebreaksbr }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="muted-copy">
+      My experience and education details will live here — neatly
+      organised, easy to explore.
+    </p>
+  {% endif %}
+</section>
 {% endblock %}
+```

@@ -1,0 +1,45 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8f7">
+  <meta name="description" content="Eshita Verma's personal portfolio — software, applied AI, and things built with curiosity.">
+  <title>{% block title %}Eshita Verma — Portfolio{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'portfolio/css/site.css' %}">
+</head>
+<body>
+  <header class="site-header wrap">
+    <a class="wordmark" href="{% url 'home' %}" aria-label="Eshita Verma home">eshita verma<span>.</span><small>portfolio & little things</small></a>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">home</a>
+      <a href="{% url 'projects' %}" class="{% if request.resolver_match.url_name == 'projects' or request.resolver_match.url_name == 'project_detail' %}active{% endif %}">my work</a>
+      <a href="{% url 'about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">about me</a>
+      <a href="#contact" class="nav-contact">say hello ↗</a>
+    </nav>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer class="site-footer" id="contact">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="eyebrow">HAVE A PROJECT OR OPPORTUNITY?</p>
+        <h2>let's make<br><em>something lovely.</em></h2>
+        <p class="footer-note">Open to connecting about software engineering, applied AI, and interesting ideas.</p>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:eshita2005@gmail.com">email ↗</a>
+        <a href="https://www.linkedin.com/in/eshita-verma-612abb403/" target="_blank" rel="noopener noreferrer">linkedin ↗</a>
+        <a href="https://github.com/eshh05" target="_blank" rel="noopener noreferrer">github ↗</a>
+        <a href="{% static 'portfolio/files/eshitacv.pdf' %}" target="_blank" rel="noopener">download my cv ↓</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom"><span>made with curiosity & a little caffeine ♡</span><a href="#top">back to top ↑</a></div>
+  </footer>
+  <script src="{% static 'portfolio/js/site.js' %}"></script>
+</body>
+</html>

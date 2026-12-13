@@ -1,0 +1,6 @@
+{% extends 'portfolio/base.html' %}
+{% block title %}{{ project.title }} — Eshita Verma{% endblock %}
+{% block content %}
+<section class="page-hero wrap project-detail-hero" id="top"><a class="back-link" href="{% url 'projects' %}">← back to all projects</a><p class="eyebrow">{{ project.eyebrow|default:'A PROJECT I CARE ABOUT' }}</p><h1>{{ project.title|linebreaksbr }}</h1><p>{{ project.summary }}</p><div class="tag-list">{% for tech in project.technologies %}<span>{{ tech }}</span>{% endfor %}</div><div class="hero-actions">{% if project.github_url %}<a class="button button-dark" href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer">view on GitHub ↗</a>{% endif %}{% if project.live_url %}<a class="button button-outline" href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer">live demo ↗</a>{% endif %}</div></section>
+<section class="section wrap detail-content"><p class="eyebrow">THE STORY BEHIND IT</p><div class="detail-copy">{% if project.description %}{{ project.description|linebreaks }}{% else %}<p>Add a fuller explanation of the problem, your approach, the technical choices, and what you learned in the Django admin.</p>{% endif %}</div><div class="detail-callout"><span>✿</span><p>Built with curiosity. Improved with every iteration.</p></div></section>
+{% endblock %}

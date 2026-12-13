@@ -1,0 +1,225 @@
+
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block title %}About Me — Eshita Verma{% endblock %}
+
+{% block content %}
+
+<!-- PAGE INTRODUCTION -->
+
+<section class="about-hero wrap" id="top">
+
+    <div class="about-hero-copy">
+        <p class="eyebrow">THE PERSON BEHIND THE PROJECTS ♡</p>
+
+        <h1>hello, it's <em>me.</em></h1>
+
+        <p>
+            hi, i'm eshita, a final-year student at iit delhi.
+            i like figuring out how things work, solving problems,
+            and exploring new ideas through software and ai.
+        </p>
+    </div>
+
+    <figure class="about-hero-photo">
+        <img
+            src="{% static 'portfolio/images/eshita.jpeg' %}"
+            alt="eshita verma"
+        >
+        <figcaption>a little bit of me ♡</figcaption>
+    </figure>
+
+</section>
+
+
+
+<!-- ABOUT ME -->
+<section class="section wrap about-page-grid">
+
+    <div>
+        <p class="eyebrow">A LITTLE INTRODUCTION</p>
+
+        <h2>
+            curiosity is<br>
+            my favourite <em>tool.</em>
+        </h2>
+
+        <p>
+            coming from a biotechnology background, i didn't quite
+            expect to find myself spending so much time writing code,
+            building applications, and exploring ai, but i'm glad i
+            found my way here. i enjoy taking an idea that starts out
+            as a little curiosity and working on it until it becomes
+            something real. lately, i've been focusing on growing my
+            skills in backend engineering and ai-powered applications,
+            and i'm looking for opportunities to learn from good teams,
+            contribute to useful products, and see what i can build
+            along the way.
+        </p>
+
+        <p>
+            outside of tech, i enjoy being creative, working with
+            people, and bringing ideas to life in different ways.
+            i like that these interests give me a different perspective
+            on the things i build, and that there's always room to try
+            something new, make mistakes, and discover something
+            unexpected along the way.
+        </p>
+
+        <!-- CV DOWNLOAD -->
+        <div class="resume-note">
+            <span>♡</span>
+
+            <div>
+                <strong>Want the one-page version?</strong>
+
+                <p>
+                    Download my CV for a concise overview of my
+                    education, experience and projects.
+                </p>
+
+                <a
+                    class="text-link"
+                    href="{% static 'portfolio/files/eshita_verma_cv.pdf' %}"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    download cv ↓
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- CURRENT CHAPTER CARD -->
+    <aside class="about-sidebar">
+        <div class="sidebar-card">
+            <p class="eyebrow">CURRENT CHAPTER</p>
+
+            <h3>
+                learning, building<br>
+                & becoming.
+            </h3>
+
+            <ul>
+                <li>backend development</li>
+                <li>LLM applications</li>
+                <li>thoughtful problem-solving</li>
+                <li>making tech feel human</li>
+            </ul>
+
+            <span class="sidebar-doodle">✿</span>
+        </div>
+    </aside>
+
+</section>
+
+
+<!-- EDUCATION AND EXPERIENCE -->
+<section class="soft-section">
+    <div class="wrap two-column-section">
+
+        <!-- EDUCATION -->
+        <div>
+            <p class="eyebrow">EDUCATION</p>
+
+            <h2>
+                where I've <em>learned.</em>
+            </h2>
+
+            {% for item in education_items %}
+                <div class="timeline-item">
+                    <span class="timeline-dot"></span>
+
+                    <p class="timeline-period">
+                        {{ item.period }}
+                    </p>
+
+                    <h3>{{ item.qualification }}</h3>
+
+                    <p class="timeline-org">
+                        {{ item.institution }}
+                    </p>
+
+                    {% if item.detail %}
+                        <p>{{ item.detail }}</p>
+                    {% endif %}
+                </div>
+            {% empty %}
+                <p class="muted-copy">
+                    Add your degree and institution through the Django admin.
+                </p>
+            {% endfor %}
+        </div>
+
+        <!-- EXPERIENCE -->
+        <div>
+            <p class="eyebrow">EXPERIENCE</p>
+
+            <h2>
+                where I've <em>grown.</em>
+            </h2>
+
+            {% for item in experiences %}
+                <div class="timeline-item">
+                    <span class="timeline-dot"></span>
+
+                    <p class="timeline-period">
+                        {{ item.period }}
+                    </p>
+
+                    <h3>{{ item.role }}</h3>
+
+                    <p class="timeline-org">
+                        {{ item.organization }}
+                    </p>
+
+                    <p>{{ item.description|linebreaksbr }}</p>
+                </div>
+            {% empty %}
+                <p class="muted-copy">
+                    Add internships, roles and leadership experience
+                    through the Django admin.
+                </p>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+
+
+<!-- SKILLS -->
+<section class="section wrap skills-section">
+    <p class="eyebrow">MY TOOLKIT</p>
+
+    <h2>
+        things I work <em>with.</em>
+    </h2>
+
+    {% regroup skills by get_category_display as skill_groups %}
+
+    {% if skill_groups %}
+        <div class="skills-grid">
+
+            {% for group in skill_groups %}
+                <div class="skill-group">
+                    <h3>{{ group.grouper }}</h3>
+
+                    <div class="tag-list">
+                        {% for skill in group.list %}
+                            <span>{{ skill.name }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endfor %}
+
+        </div>
+    {% else %}
+        <p class="muted-copy">
+            Add skills through the Django admin. Keep the list honest
+            and focused on what you can discuss in an interview.
+        </p>
+    {% endif %}
+</section>
+
+{% endblock %}

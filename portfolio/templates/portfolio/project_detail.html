@@ -1,6 +1,61 @@
 {% extends 'portfolio/base.html' %}
 {% block title %}{{ project.title }} — Eshita Verma{% endblock %}
+{% block meta_description %}<meta name="description" content="{{ project.summary }} {{ project.outcome }}">{% endblock %}
+{% block og_title %}{{ project.title }} — Eshita Verma{% endblock %}
 {% block content %}
-<section class="page-hero wrap project-detail-hero" id="top"><a class="back-link" href="{% url 'projects' %}">← back to all projects</a><p class="eyebrow">{{ project.eyebrow|default:'A PROJECT I CARE ABOUT' }}</p><h1>{{ project.title|linebreaksbr }}</h1><p>{{ project.summary }}</p><div class="tag-list">{% for tech in project.technologies %}<span>{{ tech }}</span>{% endfor %}</div><div class="hero-actions">{% if project.github_url %}<a class="button button-dark" href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer">view on GitHub ↗</a>{% endif %}{% if project.live_url %}<a class="button button-outline" href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer">live demo ↗</a>{% endif %}</div></section>
-<section class="section wrap detail-content"><p class="eyebrow">THE STORY BEHIND IT</p><div class="detail-copy">{% if project.description %}{{ project.description|linebreaks }}{% else %}<p>Add a fuller explanation of the problem, your approach, the technical choices, and what you learned in the Django admin.</p>{% endif %}</div><div class="detail-callout"><span>✿</span><p>Built with curiosity. Improved with every iteration.</p></div></section>
+<section class="page-hero wrap project-detail-hero" id="top">
+  <a class="back-link" href="{% url 'projects' %}">← all work</a>
+  <p class="eyebrow">{{ project.eyebrow|default:'PROJECT' }}</p>
+  <h1>{{ project.title }}</h1>
+  {% if project.context_line %}<p class="context-line">{{ project.context_line }}</p>{% endif %}
+  <p>{{ project.summary }}</p>
+  <div class="tag-list">{% for tech in project.technologies %}<span>{{ tech }}</span>{% endfor %}</div>
+  {% if project.github_url or project.live_url %}
+  <div class="hero-actions">
+    {% if project.github_url %}<a class="button button-dark" href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer">view on GitHub ↗</a>{% endif %}
+    {% if project.live_url %}<a class="button button-outline" href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer">live demo ↗</a>{% endif %}
+  </div>
+  {% endif %}
+</section>
+
+<section class="section wrap detail-content">
+  {% if project.outcome %}
+  <div class="outcome-box">
+    <span>RESULT</span>
+    <strong>{{ project.outcome }}</strong>
+  </div>
+  {% endif %}
+
+  {% if project.description %}
+  <p class="eyebrow">THE PROJECT</p>
+  <div class="detail-copy">{{ project.description|linebreaks }}</div>
+  {% endif %}
+
+  {% if project.highlight_list %}
+  <p class="eyebrow">WHAT I BUILT</p>
+  <ul class="bullet-list detail-bullets">
+    {% for line in project.highlight_list %}<li>{{ line }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+
+  {% if project.takeaway %}
+  <p class="eyebrow">WHAT I LEARNED</p>
+  <div class="detail-copy">{{ project.takeaway|linebreaks }}</div>
+  {% endif %}
+</section>
+
+{% if other_projects %}
+<section class="section wrap more-work">
+  <p class="eyebrow">MORE WORK</p>
+  <div class="more-grid">
+    {% for other in other_projects %}
+    <a class="more-card" href="{% url 'project_detail' other.slug %}">
+      <span>{{ other.eyebrow }}</span>
+      <strong>{{ other.title }}</strong>
+      <em>read the case study ↗</em>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
 {% endblock %}

@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Education, Experience, Project, Skill
+from .models import Education, Experience, Highlight, Project, Skill
 
 @admin.register(Project)
 class ProjectAdmin(admin.ModelAdmin):
@@ -19,4 +19,9 @@ class EducationAdmin(admin.ModelAdmin):
 @admin.register(Skill)
 class SkillAdmin(admin.ModelAdmin):
     list_display = ("name", "category", "sort_order")
+    list_filter = ("category",)
+
+@admin.register(Highlight)
+class HighlightAdmin(admin.ModelAdmin):
+    list_display = ("title", "category", "period", "sort_order")
     list_filter = ("category",)

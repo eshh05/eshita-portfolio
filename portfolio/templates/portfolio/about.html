@@ -1,224 +1,160 @@
-
 {% extends 'portfolio/base.html' %}
 {% load static %}
 
-{% block title %}About Me — Eshita Verma{% endblock %}
+{% block title %}About — Eshita Verma{% endblock %}
 
 {% block content %}
 
-<!-- PAGE INTRODUCTION -->
-
 <section class="about-hero wrap" id="top">
-
     <div class="about-hero-copy">
-        <p class="eyebrow">THE PERSON BEHIND THE PROJECTS ♡</p>
-
-        <h1>hello, it's <em>me.</em></h1>
-
+        <p class="eyebrow">ABOUT ME ♡</p>
+        <h1>hi, i'm <em>eshita.</em></h1>
         <p>
-            hi, i'm eshita, a final-year student at iit delhi.
-            i like figuring out how things work, solving problems,
-            and exploring new ideas through software and ai.
+            I'm a final-year student at IIT Delhi who builds software and AI
+            products. I've worked across the stack in two internships, from
+            React front ends and FastAPI backends to LLM pipelines, and I'm
+            looking for a full-time role in software engineering or product.
         </p>
     </div>
 
     <figure class="about-hero-photo">
-        <img
-            src="{% static 'portfolio/images/eshita.jpeg' %}"
-            alt="eshita verma"
-        >
-        <figcaption>a little bit of me ♡</figcaption>
+        <img src="{% static 'portfolio/images/eshita.jpeg' %}" alt="Eshita Verma">
     </figure>
-
 </section>
 
-
-
-<!-- ABOUT ME -->
 <section class="section wrap about-page-grid">
-
     <div>
-        <p class="eyebrow">A LITTLE INTRODUCTION</p>
-
-        <h2>
-            curiosity is<br>
-            my favourite <em>tool.</em>
-        </h2>
+        <p class="eyebrow">MY STORY</p>
+        <h2>from bioprocesses<br>to <em>software.</em></h2>
 
         <p>
-            coming from a biotechnology background, i didn't quite
-            expect to find myself spending so much time writing code,
-            building applications, and exploring ai, but i'm glad i
-            found my way here. i enjoy taking an idea that starts out
-            as a little curiosity and working on it until it becomes
-            something real. lately, i've been focusing on growing my
-            skills in backend engineering and ai-powered applications,
-            and i'm looking for opportunities to learn from good teams,
-            contribute to useful products, and see what i can build
-            along the way.
+            I study Biochemical Engineering and Biotechnology, a degree built on
+            modelling complex systems: transport phenomena, reaction kinetics,
+            process control. Along the way I took Data Structures and Algorithms
+            and discovered that I enjoy building systems I can ship and measure.
         </p>
 
         <p>
-            outside of tech, i enjoy being creative, working with
-            people, and bringing ideas to life in different ways.
-            i like that these interests give me a different perspective
-            on the things i build, and that there's always room to try
-            something new, make mistakes, and discover something
-            unexpected along the way.
+            Since then I've built an AI-powered marketing platform with a React,
+            FastAPI and PostgreSQL stack, shipped social-publishing pipelines on
+            the Meta Graph API, and built LLM tools for natural-language SQL and
+            policy Q&amp;A, evaluating them against real queries instead of
+            trusting a demo. I care about whether the thing works and whether
+            people can use it.
         </p>
 
-        <!-- CV DOWNLOAD -->
+        <p>
+            Outside code, I was elected Managing Director of EnVogue, IIT Delhi's
+            fashion club, where I led a team on creative and strategic direction.
+            That experience is a big part of how I think about building: a good
+            product needs a clear goal, a team that's pulling the same way, and
+            someone who finishes things.
+        </p>
+
         <div class="resume-note">
             <span>♡</span>
-
             <div>
                 <strong>Want the one-page version?</strong>
-
-                <p>
-                    Download my CV for a concise overview of my
-                    education, experience and projects.
-                </p>
-
-                <a
-                    class="text-link"
-                    href="{% static 'portfolio/files/eshitacv.pdf' %}"
-                    target="_blank"
-                    rel="noopener"
-                >
-                    download cv ↓
-                </a>
+                <p>My resume has the full details on education, internships and projects.</p>
+                <a class="text-link" href="{% static 'portfolio/files/eshitacv.pdf' %}" target="_blank" rel="noopener">download resume ↓</a>
             </div>
         </div>
     </div>
 
-    <!-- CURRENT CHAPTER CARD -->
     <aside class="about-sidebar">
         <div class="sidebar-card">
-            <p class="eyebrow">CURRENT CHAPTER</p>
-
-            <h3>
-                learning, building<br>
-                & becoming.
-            </h3>
-
+            <p class="eyebrow">AT A GLANCE</p>
+            <h3>what i'm<br>looking for.</h3>
             <ul>
-                <li>backend development</li>
-                <li>LLM applications</li>
-                <li>thoughtful problem-solving</li>
-                <li>making tech feel human</li>
+                <li>software engineering roles (backend, full stack, AI)</li>
+                <li>product roles where I can work with engineers</li>
+                <li>teams that ship and measure</li>
             </ul>
-
             <span class="sidebar-doodle">✿</span>
         </div>
     </aside>
-
 </section>
 
-
-<!-- EDUCATION AND EXPERIENCE -->
 <section class="soft-section">
     <div class="wrap two-column-section">
-
-        <!-- EDUCATION -->
-        <div>
-            <p class="eyebrow">EDUCATION</p>
-
-            <h2>
-                where I've <em>learned.</em>
-            </h2>
-
-            {% for item in education_items %}
-                <div class="timeline-item">
-                    <span class="timeline-dot"></span>
-
-                    <p class="timeline-period">
-                        {{ item.period }}
-                    </p>
-
-                    <h3>{{ item.qualification }}</h3>
-
-                    <p class="timeline-org">
-                        {{ item.institution }}
-                    </p>
-
-                    {% if item.detail %}
-                        <p>{{ item.detail }}</p>
-                    {% endif %}
-                </div>
-            {% empty %}
-                <p class="muted-copy">
-                    Add your degree and institution through the Django admin.
-                </p>
-            {% endfor %}
-        </div>
-
-        <!-- EXPERIENCE -->
         <div>
             <p class="eyebrow">EXPERIENCE</p>
-
-            <h2>
-                where I've <em>grown.</em>
-            </h2>
+            <h2>where i've <em>built.</em></h2>
 
             {% for item in experiences %}
                 <div class="timeline-item">
                     <span class="timeline-dot"></span>
-
-                    <p class="timeline-period">
-                        {{ item.period }}
-                    </p>
-
+                    <p class="timeline-period">{{ item.period }}</p>
                     <h3>{{ item.role }}</h3>
-
-                    <p class="timeline-org">
-                        {{ item.organization }}
-                    </p>
-
-                    <p>{{ item.description|linebreaksbr }}</p>
+                    <p class="timeline-org">{{ item.organization }}</p>
+                    <ul class="bullet-list">
+                        {% for line in item.bullets %}<li>{{ line }}</li>{% endfor %}
+                    </ul>
                 </div>
-            {% empty %}
-                <p class="muted-copy">
-                    Add internships, roles and leadership experience
-                    through the Django admin.
-                </p>
             {% endfor %}
         </div>
 
+        <div>
+            <p class="eyebrow">EDUCATION</p>
+            <h2>where i've <em>learned.</em></h2>
+
+            {% for item in education_items %}
+                <div class="timeline-item">
+                    <span class="timeline-dot"></span>
+                    <p class="timeline-period">{{ item.period }}</p>
+                    <h3>{{ item.qualification }}</h3>
+                    <p class="timeline-org">{{ item.institution }}</p>
+                    {% if item.detail %}<p>{{ item.detail }}</p>{% endif %}
+                </div>
+            {% endfor %}
+
+            {% if recognition %}
+            <p class="eyebrow sub-eyebrow">RECOGNITION</p>
+            {% for item in recognition %}
+                <div class="timeline-item">
+                    <span class="timeline-dot"></span>
+                    <p class="timeline-period">{{ item.period }}</p>
+                    <h3>{{ item.title }}</h3>
+                    {% if item.detail %}<p>{{ item.detail }}</p>{% endif %}
+                </div>
+            {% endfor %}
+            {% endif %}
+        </div>
     </div>
 </section>
 
+{% if leadership %}
+<section class="section wrap leadership-section">
+    <p class="eyebrow">LEADERSHIP</p>
+    <h2>leading <em>teams.</em></h2>
+    <div class="leadership-grid">
+        {% for item in leadership %}
+        <div class="leader-card">
+            <span class="timeline-period">{{ item.period }}</span>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.detail }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
 
-<!-- SKILLS -->
 <section class="section wrap skills-section">
-    <p class="eyebrow">MY TOOLKIT</p>
-
-    <h2>
-        things I work <em>with.</em>
-    </h2>
+    <p class="eyebrow">TOOLKIT</p>
+    <h2>things i work <em>with.</em></h2>
 
     {% regroup skills by get_category_display as skill_groups %}
-
     {% if skill_groups %}
         <div class="skills-grid">
-
             {% for group in skill_groups %}
                 <div class="skill-group">
                     <h3>{{ group.grouper }}</h3>
-
                     <div class="tag-list">
-                        {% for skill in group.list %}
-                            <span>{{ skill.name }}</span>
-                        {% endfor %}
+                        {% for skill in group.list %}<span>{{ skill.name }}</span>{% endfor %}
                     </div>
                 </div>
             {% endfor %}
-
         </div>
-    {% else %}
-        <p class="muted-copy">
-            Add skills through the Django admin. Keep the list honest
-            and focused on what you can discuss in an interview.
-        </p>
     {% endif %}
 </section>
 

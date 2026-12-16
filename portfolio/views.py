@@ -1,5 +1,5 @@
 from django.shortcuts import get_object_or_404, render
-from .models import Education, Experience, Project, Skill
+from .models import Education, Experience, Highlight, Project, Skill
 
 
 def home(request):
@@ -17,7 +17,8 @@ def projects(request):
 
 def project_detail(request, slug):
     project = get_object_or_404(Project, slug=slug)
-    return render(request, "portfolio/project_detail.html", {"project": project})
+    others = Project.objects.exclude(pk=project.pk)[:2]
+    return render(request, "portfolio/project_detail.html", {"project": project, "other_projects": others})
 
 
 def about(request):
@@ -25,4 +26,6 @@ def about(request):
         "experiences": Experience.objects.all(),
         "education_items": Education.objects.all(),
         "skills": Skill.objects.all(),
+        "recognition": Highlight.objects.filter(category="recognition"),
+        "leadership": Highlight.objects.filter(category="leadership"),
     })

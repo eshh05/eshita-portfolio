@@ -29,14 +29,17 @@ python manage.py runserver
 
 Open `http://127.0.0.1:8000/` for the site and `http://127.0.0.1:8000/admin/` to edit content.
 
-## Personalize before sharing
+## Content
 
-1. Log in to `/admin/` and review every starter Project, Experience, Education, and Skill entry. Starter descriptions are deliberately generic and must be edited to match your actual work.
-2. Add your real GitHub and live-demo URLs to each project. The buttons appear automatically when a URL is saved.
-3. In `portfolio/templates/portfolio/base.html`, replace `YOUR_EMAIL@example.com`, `YOUR-LINKEDIN`, and `YOUR-GITHUB` with your actual links.
-4. Put your final PDF resume at `portfolio/static/portfolio/files/eshita_verma_cv.pdf`. Create the `files` folder if needed. The resume buttons point to this path.
-5. Check the public-sharing permission for any internship work before linking code or screenshots.
-6. Remove any skill you cannot comfortably discuss in an interview.
+All portfolio content comes from your CV and lives in `portfolio/management/commands/seed_portfolio.py`.
+Edit that file, then run `python manage.py migrate && python manage.py seed_portfolio`.
+Re-running makes the database match the file (GitHub/live URLs added in `/admin/` on projects are kept).
+Render's free tier has no persistent disk, so make sure your build or start command runs both commands above on every deploy.
+
+Still to do:
+1. Add `github_url` / `live_url` to each project (in `/admin/`, or add the keys to the seed file). Links are the biggest credibility boost.
+2. Fill in the optional `takeaway` field per project ("what I learned / would do next").
+3. Keep your CV filename as `eshitacv.pdf` (the site links to it).
 
 ## Add or edit portfolio content
 

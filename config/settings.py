@@ -6,6 +6,8 @@ SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "dev-only-change-me-before-depl
 DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
 ALLOWED_HOSTS = [
     "eshita-portfolio.onrender.com",
+    "eshitaverma.com",
+    "www.eshitaverma.com",
     "localhost",
     "127.0.0.1",
 ]

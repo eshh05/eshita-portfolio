@@ -71,6 +71,79 @@ PROJECTS = [
         "sort_order": 3,
     },
     {
+        "slug": "decyde-group-decision-app",
+        "title": "Decyde: Group Decision App",
+        "eyebrow": "PRODUCT DISCOVERY",
+        "context_line": "Personal project · Dec 2026",
+        "summary": "A discovery study and swipe-based prototype for how friend groups decide where to go.",
+        "description": (
+            "Friend groups lose time deciding on plans. Decyde is a discovery study (interview guide, survey and "
+            "journey map) plus a prototype where each person swipes privately and the group sees a match percentage "
+            "for every option.\n\n"
+            "The survey and interview data in the repository are synthetic, created to practise the research and "
+            "analysis method. They are not real user findings."
+        ),
+        "highlights": (
+            "Designed the discovery study: interview guide, survey and journey map\n"
+            "Built a swipe-based prototype in JavaScript that shows each option's group match percentage\n"
+            "Wrote a Python script that summarises survey responses"
+        ),
+        "outcome": "Working prototype and analysis script (study data is synthetic)",
+        "tech_stack": "JavaScript, Python, pandas",
+        "github_url": "https://github.com/eshh05/decyde",
+        "featured": True,
+        "sort_order": 6,
+    },
+    {
+        "slug": "funnel-retention-analysis",
+        "title": "E-commerce Funnel and Retention Analysis",
+        "eyebrow": "PRODUCT ANALYTICS",
+        "context_line": "Personal project · Dec 2026",
+        "summary": "Funnel and weekly cohort retention for an online store, built from 2.76M events.",
+        "description": (
+            "Analysis of the public Retailrocket e-commerce events dataset: 2.76M events from 1.41M visitors. "
+            "The pipeline removes duplicates, groups activity into sessions (30 minutes of inactivity starts a new one), "
+            "builds an ordered view, add-to-cart, purchase funnel and tracks weekly cohorts.\n\n"
+            "The data shows where people leave, not why. The first cohort and the final week of data are partial, "
+            "so they are read with caution."
+        ),
+        "highlights": (
+            "Cleaned and validated 2.76M events, removing 460 duplicates\n"
+            "Built 30-minute sessions and an ordered session funnel\n"
+            "Built weekly cohort retention and charts with pandas and Matplotlib\n"
+            "Proposed product-page, cart-reminder and first-week experiments from the findings"
+        ),
+        "outcome": "Biggest drop-off at view to cart (2.04%); 29% of carts convert to a purchase",
+        "tech_stack": "Python, pandas, Matplotlib",
+        "github_url": "https://github.com/eshh05/funnel-retention",
+        "featured": True,
+        "sort_order": 4,
+    },
+    {
+        "slug": "checkout-ab-test",
+        "title": "Checkout A/B Test",
+        "eyebrow": "PRODUCT EXPERIMENTATION",
+        "context_line": "Personal project · Dec 2026",
+        "summary": "A demo checkout in two versions with random assignment and event logging, plus an experiment analysis.",
+        "description": (
+            "A demo shop that randomly gives each shopper a one-page or a three-step checkout and logs every step, "
+            "paired with a script for sample size, significance, guardrail metrics and segments.\n\n"
+            "The experiment data is simulated, with a mobile advantage built in, so the results show the method, "
+            "not real user behaviour."
+        ),
+        "highlights": (
+            "Built the demo checkout app with random assignment and step-level logging\n"
+            "Calculated the sample size for a 2-point lift from a 30% baseline\n"
+            "Ran a sample ratio check, guardrail metrics and device and traffic-source segments\n"
+            "Recommended a mobile-first rollout and a separate desktop test"
+        ),
+        "outcome": "8,394 users per arm needed; mobile-first rollout recommended (simulated data)",
+        "tech_stack": "Python, JavaScript, SciPy",
+        "github_url": "https://github.com/eshh05/checkout-ab-test",
+        "featured": True,
+        "sort_order": 5,
+    },
+    {
         "slug": "rivers-and-stones-game-agent",
         "title": "Rivers and Stones Game Agent",
         "eyebrow": "ALGORITHMS · AI",
@@ -88,7 +161,7 @@ PROJECTS = [
         "outcome": "Time-bounded depth-3 adversarial search with heuristic move ordering",
         "tech_stack": "Minimax, Alpha-beta pruning, Heuristic search",
         "featured": False,
-        "sort_order": 4,
+        "sort_order": 7,
     },
     {
         "slug": "flight-planner",
@@ -108,7 +181,7 @@ PROJECTS = [
         "outcome": "O(m) and O(m log m) runtimes",
         "tech_stack": "Graphs, BFS, Dijkstra, Data modelling",
         "featured": False,
-        "sort_order": 5,
+        "sort_order": 8,
     },
     {
         "slug": "lru-cache-and-hash-library",
@@ -128,7 +201,7 @@ PROJECTS = [
         "outcome": "O(1) access, update and eviction in the cache",
         "tech_stack": "Hash tables, Doubly linked list, Merge sort, Hashing strategies",
         "featured": False,
-        "sort_order": 6,
+        "sort_order": 9,
     },
 ]
 
@@ -170,6 +243,7 @@ EDUCATION = [
 ]
 
 HIGHLIGHTS = [
+    ("recognition", "JEE Advanced 2023: All India Rank 3,857", "Placing among the top 2% of candidates", "2023", 0),
     ("recognition", "Sunsure Ujjwala Nari Scholarship", "₹2 lakh for scholastic and overall excellence; one of 4 recipients at IIT Delhi", "2025", 1),
     ("recognition", "Budhwanti Mrig Memorial Educational Scholarship", "₹1 lakh per annum; one of 2 recipients at IIT Delhi", "2024", 2),
     ("recognition", "Machine Learning Specialization, Stanford University", "Certified in regression, classification and reinforcement learning", "Dec 2025", 3),

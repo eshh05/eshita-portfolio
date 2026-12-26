@@ -3,53 +3,50 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff8f7">
-  <script>document.documentElement.classList.add("js")</script>
-  {% block meta_description %}<meta name="description" content="Eshita Verma — software engineer and AI builder at IIT Delhi. Built an AI marketing platform (React, FastAPI, Azure OpenAI) and LLM tools in two internships. Open to software engineering and product roles.">{% endblock %}
+  <meta name="theme-color" content="#faf7f4">
+  {% block meta_description %}<meta name="description" content="Eshita Verma, final-year B.Tech student at IIT Delhi. Built an AI marketing platform (React, FastAPI, Azure OpenAI) and LLM tools in two internships. Open to software engineering and product roles.">{% endblock %}
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Eshita Verma">
-  <meta property="og:title" content="{% block og_title %}Eshita Verma — Software Engineer & AI Builder{% endblock %}">
-  <meta property="og:description" content="I build AI products end to end: React, FastAPI, PostgreSQL and LLM pipelines. IIT Delhi, two internships, open to software and product roles.">
+  <meta property="og:title" content="{% block og_title %}Eshita Verma | Software Engineering and Product{% endblock %}">
+  <meta property="og:description" content="Final-year IIT Delhi student. Two internships building AI-backed software with React, FastAPI, PostgreSQL and LLMs.">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' fill='%23b96e89'%3E✿%3C/text%3E%3C/svg%3E">
-  <title>{% block title %}Eshita Verma — Software Engineer & AI Builder{% endblock %}</title>
+  <title>{% block title %}Eshita Verma | Software Engineering and Product{% endblock %}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'portfolio/css/site.css' %}">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Eshita Verma","jobTitle":"Software engineer (AI & backend)","alumniOf":{"@type":"CollegeOrUniversity","name":"Indian Institute of Technology Delhi"},"sameAs":["https://www.linkedin.com/in/eshita-verma-612abb403/","https://github.com/eshh05"]}
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#main">skip to content</a>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header wrap">
-    <a class="wordmark" href="{% url 'home' %}" aria-label="Eshita Verma home">eshita verma<span>.</span><small>software · ai · product</small></a>
+    <a class="brand" href="{% url 'home' %}">Eshita Verma</a>
     <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
     <nav class="main-nav" aria-label="Main navigation">
-      <a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">home</a>
-      <a href="{% url 'projects' %}" class="{% if request.resolver_match.url_name == 'projects' or request.resolver_match.url_name == 'project_detail' %}active{% endif %}">work</a>
-      <a href="{% url 'about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">about</a>
-      <a href="{% static 'portfolio/files/eshitacv.pdf' %}" target="_blank" rel="noopener">resume ↓</a>
-      <a href="#contact" class="nav-contact">get in touch ↗</a>
+      <a href="{% url 'projects' %}" class="{% if request.resolver_match.url_name == 'projects' or request.resolver_match.url_name == 'project_detail' %}active{% endif %}">Projects</a>
+      <a href="{% url 'about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">About</a>
+      <a href="{% static 'portfolio/files/eshitacv.pdf' %}" target="_blank" rel="noopener">Resume</a>
+      <a href="mailto:eshita2005@gmail.com">Contact</a>
     </nav>
   </header>
   <main id="main">{% block content %}{% endblock %}</main>
   <footer class="site-footer" id="contact">
     <div class="wrap footer-inner">
       <div>
-        <p class="eyebrow">OPEN TO FULL-TIME ROLES · SOFTWARE, AI & PRODUCT</p>
-        <h2>let's build<br><em>something useful.</em></h2>
-        <p class="footer-note">The quickest way to reach me is email. My resume has the full details.</p>
+        <h2>Open to full-time roles</h2>
+        <p>Software engineering and product, from 2027.</p>
       </div>
       <div class="footer-links">
-        <a href="mailto:eshita2005@gmail.com">eshita2005@gmail.com ↗</a>
-        <a href="https://www.linkedin.com/in/eshita-verma-612abb403/" target="_blank" rel="noopener noreferrer">linkedin ↗</a>
-        <a href="https://github.com/eshh05" target="_blank" rel="noopener noreferrer">github ↗</a>
-        <a href="{% static 'portfolio/files/eshitacv.pdf' %}" target="_blank" rel="noopener">download resume ↓</a>
+        <a href="mailto:eshita2005@gmail.com">eshita2005@gmail.com</a>
+        <a href="https://www.linkedin.com/in/eshita-verma-612abb403/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/eshh05" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="{% static 'portfolio/files/eshitacv.pdf' %}" target="_blank" rel="noopener">Resume (PDF)</a>
       </div>
     </div>
-    <div class="wrap footer-bottom"><span>© 2026 Eshita Verma · IIT Delhi</span><a href="#top">back to top ↑</a></div>
+    <div class="wrap footer-bottom">© 2026 Eshita Verma</div>
   </footer>
   <script src="{% static 'portfolio/js/site.js' %}"></script>
 </body>

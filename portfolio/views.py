@@ -4,7 +4,7 @@ from .models import Education, Experience, Highlight, Project, Skill
 
 def home(request):
     context = {
-        "featured_projects": Project.objects.filter(featured=True)[:3],
+        "featured_projects": Project.objects.filter(featured=True)[:6],
         "project_count": Project.objects.count(),
         "experiences": Experience.objects.all()[:2],
     }

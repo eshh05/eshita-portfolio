@@ -1,156 +1,57 @@
 {% extends 'portfolio/base.html' %}
 {% load static %}
-
-{% block title %}About — Eshita Verma{% endblock %}
-
+{% block title %}About | Eshita Verma{% endblock %}
 {% block content %}
-
-<section class="about-hero wrap" id="top">
-    <div class="about-hero-copy">
-        <p class="eyebrow">ABOUT ME ♡</p>
-        <h1>hi, i'm <em>eshita.</em></h1>
-        <p>
-            I'm a final-year student at IIT Delhi building software and AI products. Across two internships, I've worked on everything from React front ends and FastAPI backends to LLM-powered applications. I'm seeking a full-time role in software engineering or product development.
-        </p>
+<section class="wrap page-head"><h1 class="page-title">About</h1></section>
+<section class="wrap about-grid">
+  <div>
+    <p>I'm a final-year B.Tech student in Biochemical Engineering and Biotechnology at IIT Delhi. My degree taught me to model processes with many moving parts. A Data Structures and Algorithms course is where I found I enjoy building software that I can run, test and measure.</p>
+    <p>Since then I've built an AI marketing platform on React, FastAPI and PostgreSQL, social publishing pipelines using the Meta Graph API, and LLM tools for natural-language-to-SQL and HR policy Q&amp;A. I test them on varied queries rather than relying on demos.</p>
+    <p>Outside code, I was elected Managing Director of EnVogue, IIT Delhi's fashion club, where I led a team on creative and strategic direction.</p>
+    <p><a class="more-link" href="{% static 'portfolio/files/eshitacv.pdf' %}" target="_blank" rel="noopener">Download resume (PDF)</a></p>
+    <div class="side-block">
+      <h3>Looking for</h3>
+      <ul><li>Software engineering roles (backend, full stack, AI)</li><li>Product roles that work closely with engineers</li></ul>
     </div>
-
-    <figure class="about-hero-photo">
-        <img src="{% static 'portfolio/images/eshita.jpeg' %}" alt="Eshita Verma">
-    </figure>
+  </div>
+  <figure class="about-photo" style="margin:0"><img src="{% static 'portfolio/images/eshita.jpeg' %}" alt="Eshita Verma"></figure>
 </section>
 
-<section class="section wrap about-page-grid">
-    <div>
-        <p class="eyebrow">MY STORY</p>
-        <h2>from bioprocesses<br>to <em>software.</em></h2>
-
-        <p>
-            I study Biochemical Engineering and Biotechnology, where I've learned to model complex systems through subjects such as transport phenomena, reaction kinetics, and process control. While studying Data Structures and Algorithms, I discovered that I especially enjoy building software systems that I can deploy, test, and evaluate.
-        </p>
-
-        <p>
-            Since then, I've built an AI-powered marketing platform using React,
-            FastAPI, and PostgreSQL; developed social media publishing workflows
-            using the Meta Graph API; and created LLM applications for
-            natural-language-to-SQL conversion and policy Q&amp;A. I evaluate these
-            systems using real queries rather than relying on demos alone. I care
-            about building solutions that work reliably and are genuinely useful
-            to people.
-        </p>
-
-        <p>
-            Beyond technology, I was elected Managing Director of EnVogue, IIT Delhi's
-            fashion club, where I led a team on creative and strategic direction.
-            That experience is a big part of how I think about building: a good
-            product needs a clear goal, a team that's pulling the same way, and
-            someone who finishes things.
-        </p>
-
-        <div class="resume-note">
-            <span>♡</span>
-            <div>
-                <strong>Want the one-page version?</strong>
-                <p>My resume has the full details on education, internships and projects.</p>
-                <a class="text-link" href="{% static 'portfolio/files/eshitacv.pdf' %}" target="_blank" rel="noopener">download resume ↓</a>
-            </div>
-        </div>
-    </div>
-
-    <aside class="about-sidebar">
-        <div class="sidebar-card">
-            <p class="eyebrow">AT A GLANCE</p>
-            <h3>what i'm<br>looking for.</h3>
-            <ul>
-                <li>software engineering roles (backend, full stack, AI)</li>
-                <li>product roles where I can work with engineers</li>
-                <li>teams that ship and measure</li>
-            </ul>
-            <span class="sidebar-doodle">✿</span>
-        </div>
-    </aside>
+<section class="section wrap">
+  <div class="section-head"><h2>Experience</h2></div>
+  {% for item in experiences %}
+  <div class="exp-row">
+    <span class="exp-period">{{ item.period }}</span>
+    <div><h3>{{ item.role }}</h3><p class="exp-org">{{ item.organization }}</p>
+    <ul class="plain">{% for line in item.bullets %}<li>{{ line }}</li>{% endfor %}</ul></div>
+  </div>
+  {% endfor %}
 </section>
 
-<section class="soft-section">
-    <div class="wrap two-column-section">
-        <div>
-            <p class="eyebrow">EXPERIENCE</p>
-            <h2>where i've <em>built.</em></h2>
-
-            {% for item in experiences %}
-                <div class="timeline-item">
-                    <span class="timeline-dot"></span>
-                    <p class="timeline-period">{{ item.period }}</p>
-                    <h3>{{ item.role }}</h3>
-                    <p class="timeline-org">{{ item.organization }}</p>
-                    <ul class="bullet-list">
-                        {% for line in item.bullets %}<li>{{ line }}</li>{% endfor %}
-                    </ul>
-                </div>
-            {% endfor %}
-        </div>
-
-        <div>
-            <p class="eyebrow">EDUCATION</p>
-            <h2>where i've <em>learned.</em></h2>
-
-            {% for item in education_items %}
-                <div class="timeline-item">
-                    <span class="timeline-dot"></span>
-                    <p class="timeline-period">{{ item.period }}</p>
-                    <h3>{{ item.qualification }}</h3>
-                    <p class="timeline-org">{{ item.institution }}</p>
-                    {% if item.detail %}<p>{{ item.detail }}</p>{% endif %}
-                </div>
-            {% endfor %}
-
-            {% if recognition %}
-            <p class="eyebrow sub-eyebrow">RECOGNITION</p>
-            {% for item in recognition %}
-                <div class="timeline-item">
-                    <span class="timeline-dot"></span>
-                    <p class="timeline-period">{{ item.period }}</p>
-                    <h3>{{ item.title }}</h3>
-                    {% if item.detail %}<p>{{ item.detail }}</p>{% endif %}
-                </div>
-            {% endfor %}
-            {% endif %}
-        </div>
-    </div>
+<section class="section wrap two-col">
+  <div>
+    <div class="section-head"><h2>Education</h2></div>
+    {% for item in education_items %}
+    <div class="entry"><h3>{{ item.institution }}</h3><p class="meta">{{ item.qualification }} · {{ item.period }}</p>{% if item.detail %}<p>{{ item.detail }}</p>{% endif %}</div>
+    {% endfor %}
+    <div class="section-head" style="margin-top:40px"><h2>Recognition</h2></div>
+    {% for item in recognition %}
+    <div class="entry"><h3>{{ item.title }}</h3><p class="meta">{{ item.period }}</p>{% if item.detail %}<p>{{ item.detail }}</p>{% endif %}</div>
+    {% endfor %}
+  </div>
+  <div>
+    <div class="section-head"><h2>Leadership</h2></div>
+    {% for item in leadership %}
+    <div class="entry"><h3>{{ item.title }}</h3><p class="meta">{{ item.period }}</p><p>{{ item.detail }}</p></div>
+    {% endfor %}
+  </div>
 </section>
 
-{% if leadership %}
-<section class="section wrap leadership-section">
-    <p class="eyebrow">LEADERSHIP</p>
-    <h2>leading <em>teams.</em></h2>
-    <div class="leadership-grid">
-        {% for item in leadership %}
-        <div class="leader-card">
-            <span class="timeline-period">{{ item.period }}</span>
-            <h3>{{ item.title }}</h3>
-            <p>{{ item.detail }}</p>
-        </div>
-        {% endfor %}
-    </div>
+<section class="section wrap">
+  <div class="section-head"><h2>Skills</h2></div>
+  {% regroup skills by get_category_display as skill_groups %}
+  <ul class="skill-lines">
+    {% for group in skill_groups %}<li><b>{{ group.grouper }}</b><span>{% for skill in group.list %}{{ skill.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</span></li>{% endfor %}
+  </ul>
 </section>
-{% endif %}
-
-<section class="section wrap skills-section">
-    <p class="eyebrow">TOOLKIT</p>
-    <h2>things i work <em>with.</em></h2>
-
-    {% regroup skills by get_category_display as skill_groups %}
-    {% if skill_groups %}
-        <div class="skills-grid">
-            {% for group in skill_groups %}
-                <div class="skill-group">
-                    <h3>{{ group.grouper }}</h3>
-                    <div class="tag-list">
-                        {% for skill in group.list %}<span>{{ skill.name }}</span>{% endfor %}
-                    </div>
-                </div>
-            {% endfor %}
-        </div>
-    {% endif %}
-</section>
-
 {% endblock %}

@@ -1,34 +1,27 @@
 {% extends 'portfolio/base.html' %}
-{% block title %}Work — Eshita Verma{% endblock %}
+{% block title %}Projects | Eshita Verma{% endblock %}
 {% block content %}
-<section class="page-hero wrap" id="top">
-  <p class="eyebrow">SELECTED WORK ✿</p>
-  <h1>things i've built,<br><em>and what happened.</em></h1>
-  <p>Internship platforms, LLM tools and algorithm projects. Each page covers what I built, the stack, and how it performed.</p>
+<section class="wrap page-head">
+  <h1 class="page-title">Projects</h1>
+  <p>Internship work, personal projects and course projects. Where the code is public, there is a GitHub link.</p>
 </section>
-<section class="section wrap projects-page">
-  {% if projects %}
-  <div class="project-grid">
+<section class="section wrap" style="padding-top:36px">
+  <div class="project-list">
     {% for project in projects %}
-    <article class="project-card">
-      <div class="project-card-top">
-        <span class="project-index">{% if forloop.counter < 10 %}0{% endif %}{{ forloop.counter }}</span>
-        <span class="project-eyebrow">{{ project.eyebrow|default:'PROJECT' }}</span>
-        <span class="card-flower">✳</span>
+    <article class="project-row">
+      <div>
+        {% if project.context_line %}<p class="context">{{ project.context_line }}</p>{% endif %}
+        <h3><a href="{% url 'project_detail' project.slug %}">{{ project.title }}</a></h3>
+        <p>{{ project.summary }}</p>
+        {% if project.outcome %}<p class="result"><b>Result:</b> {{ project.outcome }}</p>{% endif %}
       </div>
-      <h3><a href="{% url 'project_detail' project.slug %}">{{ project.title }}</a></h3>
-      <p>{{ project.summary }}</p>
-      {% if project.outcome %}<p class="card-outcome"><span>result</span> {{ project.outcome }}</p>{% endif %}
-      <div class="tag-list">{% for tech in project.technologies %}<span>{{ tech }}</span>{% endfor %}</div>
-      <a class="card-link" href="{% url 'project_detail' project.slug %}">read the case study ↗</a>
+      <div class="row-side">
+        <p class="stack">{{ project.tech_stack }}</p>
+        {% if project.github_url %}<a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer">GitHub</a>{% endif %}
+        <a href="{% url 'project_detail' project.slug %}">Details</a>
+      </div>
     </article>
     {% endfor %}
   </div>
-  {% else %}
-  <div class="empty-state">
-    <span class="empty-flower">♡</span>
-    <h2>projects coming soon.</h2>
-  </div>
-  {% endif %}
 </section>
 {% endblock %}
